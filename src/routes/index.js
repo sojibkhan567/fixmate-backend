@@ -20,6 +20,7 @@ router.use("/users", usersRouter);
 router.use("/services", serviceRouter);
 router.use("/admin", adminRouter);
 router.use("/technician", technicianRouter);
+router.use("/technician/services", technicianRouter);
 router.use("/bookings", bookingRouter);
 router.use("/dashboard", dashboardRouter);
 router.use("/payments", paymentRouter);

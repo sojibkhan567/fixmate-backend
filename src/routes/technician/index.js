@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { checkAuthenticatedUser } from "../../middleware/auth.js";
-import { servicesCollection } from "../../config/db.js";
+import { checkAuthenticatedUser, verifyRole } from "../../middleware/auth.js";
+import { connectDB, servicesCollection } from "../../config/db.js";
 import { sendSuccess } from "../../utils/apiResponse.js";
 
 const technicianRouter = Router();
@@ -36,6 +36,41 @@ technicianRouter.get(
         success: false,
         message: "Failed to retrieve technician services",
       });
+    }
+  },
+);
+
+/**
+ * POST /technician/services
+ * Creates a service owned by the logged-in technician. It starts as "pending" and only becomes
+ * visible to customers after an admin approves it.
+ */
+technicianRouter.post(
+  "/",
+  checkAuthenticatedUser,
+  verifyRole(["technician"]),
+  async (req, res) => {
+    try {
+      const data = req.body;
+
+      const now = new Date();
+      const db = await connectDB();
+      const result = await db.collection("services").insertOne({
+        ...data,
+        technicianId: req.user.id,
+        technicianName: req.user.name,
+        technicianEmail: req.user.email,
+        approvalStatus: "pending",
+        createdAt: now,
+        updatedAt: now,
+      });
+
+      res
+        .status(201)
+        .json({ _id: result.insertedId, approvalStatus: "pending" });
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ error: "Something went wrong" });
     }
   },
 );

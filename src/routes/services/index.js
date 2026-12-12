@@ -60,17 +60,6 @@ serviceRouter.get("/featured", async (req, res) => {
 });
 
 /**
- * Create services data
- * */
-serviceRouter.post("/", checkAuthenticatedUser, async (req, res) => {
-  const data = req.body;
-  const servicesData = { ...data, createdAt: new Date() };
-  const result = await servicesCollection.insertOne(servicesData);
-  //res.send(result);
-  sendSuccess(res, result, "Service added successfully");
-});
-
-/**
  * Get services for homepage
  */
 serviceRouter.get("/", async (req, res) => {
