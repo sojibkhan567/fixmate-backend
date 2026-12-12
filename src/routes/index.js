@@ -7,6 +7,7 @@ import technicianRouter from "./technician/index.js";
 import bookingRouter from "./bookings/index.js";
 import dashboardRouter from "./dashboard/index.js";
 import paymentRouter from "./payments/index.js";
+import overviewRouter from "./overview/index.js";
 
 const router = Router();
 
@@ -22,5 +23,6 @@ router.use("/technician", technicianRouter);
 router.use("/bookings", bookingRouter);
 router.use("/dashboard", dashboardRouter);
 router.use("/payments", paymentRouter);
+router.use("/overview", overviewRouter);
 
 export default router;

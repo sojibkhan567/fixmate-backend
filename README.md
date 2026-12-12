@@ -10,18 +10,10 @@ Handles authentication (Better Auth), services, the booking lifecycle (request â
 
 ## Live URL
 
-|              |                                                                        |
-| ------------ | ---------------------------------------------------------------------- |
-| API base URL | `https://your-api.example.com/api` _(replace with your deployed URL)_  |
-| Frontend     | `https://your-frontend.example.com` _(replace with your deployed URL)_ |
-
-## Admin credentials
-
-| Email               | Password              |
-| ------------------- | --------------------- |
-| `admin@example.com` | `your-admin-password` |
-
-> Replace with your real demo admin and use a throw-away password. The `role` field can't be set from the browser (`input: false` in the Better Auth config). To create an admin, register normally, then set `role: "admin"` on that user's document in MongoDB.
+|              |                                           |
+| ------------ | ----------------------------------------- |
+| API base URL | `https://fixmate-backend-zeta.vercel.app` |
+| Frontend     | `https://fixmate-tawny.vercel.app/`       |
 
 ## Key features
 
@@ -94,36 +86,6 @@ STRIPE_SECRET_KEY=sk_test_...
 STRIPE_WEBHOOK_SECRET=whsec_...
 STRIPE_CURRENCY=usd
 BDT_PER_STRIPE_UNIT=120
-```
-
-**Mount the routes in `app.js`**
-
-```js
-// Webhook BEFORE express.json() (Stripe needs the raw body)
-app.use("/api/stripe/webhook", require("./routes/webhook.routes"));
-app.all("/api/auth/*splat", toNodeHandler(auth)); // Better Auth (Express v5; v4 uses "/api/auth/*")
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
-app.use(express.json());
-
-app.use("/api/services", require("./routes/services.routes"));
-app.use("/api/bookings", require("./routes/bookings.routes"));
-app.use("/api/admin", require("./routes/admin.routes"));
-```
-
-> Register the CORS middleware before the Better Auth handler if your frontend is on a different origin.
-
-**Recommended index** (one active booking per service):
-
-```js
-db.bookings.createIndex(
-  { serviceId: 1 },
-  {
-    unique: true,
-    partialFilterExpression: {
-      status: { $in: ["requested", "accepted", "inprogress"] },
-    },
-  },
-);
 ```
 
 **Test Stripe locally**
